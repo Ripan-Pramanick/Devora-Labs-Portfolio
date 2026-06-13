@@ -1,0 +1,118 @@
+import type { Metadata } from "next";
+import { Inter, Space_Grotesk } from "next/font/google";
+import { ThemeProvider } from "next-themes";
+import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
+import "./globals.css";
+
+const inter = Inter({
+  subsets: ["latin"],
+    variable: "--font-inter",
+      display: "swap",
+      });
+
+      const spaceGrotesk = Space_Grotesk({
+        subsets: ["latin"],
+          variable: "--font-space-grotesk",
+            display: "swap",
+            });
+
+            export const metadata: Metadata = {
+              title: {
+                  default: "Devora Labs - Modern Web Development Agency",
+                      template: "%s | Devora Labs",
+                        },
+                          description:
+                              "We help startups and businesses build fast, scalable and beautiful web applications. Premium web development agency specializing in Next.js, React, and TypeScript.",
+                                keywords: [
+                                    "web development",
+                                        "Next.js",
+                                            "React",
+                                                "TypeScript",
+                                                    "SaaS development",
+                                                        "web agency",
+                                                            "Devora Labs",
+                                                                "modern web applications",
+                                                                    "UI/UX design",
+                                                                      ],
+                                                                        authors: [{ name: "Devora Labs" }],
+                                                                          creator: "Devora Labs",
+                                                                            publisher: "Devora Labs",
+                                                                              metadataBase: new URL("https://devoralabs.com"),
+                                                                                openGraph: {
+                                                                                    type: "website",
+                                                                                        locale: "en_US",
+                                                                                            url: "https://devoralabs.com",
+                                                                                                siteName: "Devora Labs",
+                                                                                                    title: "Devora Labs - Modern Web Development Agency",
+                                                                                                        description:
+                                                                                                              "We help startups and businesses build fast, scalable and beautiful web applications.",
+                                                                                                                  images: [
+                                                                                                                        {
+                                                                                                                                url: "/og-image.png",
+                                                                                                                                        width: 1200,
+                                                                                                                                                height: 630,
+                                                                                                                                                        alt: "Devora Labs - Modern Web Development Agency",
+                                                                                                                                                              },
+                                                                                                                                                                  ],
+                                                                                                                                                                    },
+                                                                                                                                                                      twitter: {
+                                                                                                                                                                          card: "summary_large_image",
+                                                                                                                                                                              title: "Devora Labs - Modern Web Development Agency",
+                                                                                                                                                                                  description:
+                                                                                                                                                                                        "We help startups and businesses build fast, scalable and beautiful web applications.",
+                                                                                                                                                                                            images: ["/og-image.png"],
+                                                                                                                                                                                                creator: "@devoralabs",
+                                                                                                                                                                                                  },
+                                                                                                                                                                                                    robots: {
+                                                                                                                                                                                                        index: true,
+                                                                                                                                                                                                            follow: true,
+                                                                                                                                                                                                                googleBot: {
+                                                                                                                                                                                                                      index: true,
+                                                                                                                                                                                                                            follow: true,
+                                                                                                                                                                                                                                  "max-video-preview": -1,
+                                                                                                                                                                                                                                        "max-image-preview": "large",
+                                                                                                                                                                                                                                              "max-snippet": -1,
+                                                                                                                                                                                                                                                  },
+                                                                                                                                                                                                                                                    },
+                                                                                                                                                                                                                                                      icons: {
+                                                                                                                                                                                                                                                          icon: "/favicon.ico",
+                                                                                                                                                                                                                                                              shortcut: "/favicon.ico",
+                                                                                                                                                                                                                                                                  apple: "/favicon.ico",
+                                                                                                                                                                                                                                                                    },
+                                                                                                                                                                                                                                                                    };
+
+                                                                                                                                                                                                                                                                    export default function RootLayout({
+                                                                                                                                                                                                                                                                      children,
+                                                                                                                                                                                                                                                                      }: Readonly<{
+                                                                                                                                                                                                                                                                        children: React.ReactNode;
+                                                                                                                                                                                                                                                                        }>) {
+                                                                                                                                                                                                                                                                          return (
+                                                                                                                                                                                                                                                                              <html lang="en" suppressHydrationWarning>
+                                                                                                                                                                                                                                                                                    <head>
+                                                                                                                                                                                                                                                                                            <link rel="preconnect" href="https://fonts.googleapis.com" />
+                                                                                                                                                                                                                                                                                                    <link
+                                                                                                                                                                                                                                                                                                              rel="preconnect"
+                                                                                                                                                                                                                                                                                                                        href="https://fonts.gstatic.com"
+                                                                                                                                                                                                                                                                                                                                  crossOrigin="anonymous"
+                                                                                                                                                                                                                                                                                                                                          />
+                                                                                                                                                                                                                                                                                                                                                </head>
+                                                                                                                                                                                                                                                                                                                                                      <body
+                                                                                                                                                                                                                                                                                                                                                              className={`${inter.variable} ${spaceGrotesk.variable} font-sans antialiased`}
+                                                                                                                                                                                                                                                                                                                                                                    >
+                                                                                                                                                                                                                                                                                                                                                                            <ThemeProvider
+                                                                                                                                                                                                                                                                                                                                                                                      attribute="class"
+                                                                                                                                                                                                                                                                                                                                                                                                defaultTheme="dark"
+                                                                                                                                                                                                                                                                                                                                                                                                          enableSystem={false}
+                                                                                                                                                                                                                                                                                                                                                                                                                    disableTransitionOnChange
+                                                                                                                                                                                                                                                                                                                                                                                                                            >
+                                                                                                                                                                                                                                                                                                                                                                                                                                      <div className="relative flex min-h-screen flex-col bg-[#0F172A]">
+                                                                                                                                                                                                                                                                                                                                                                                                                                                  <Navbar />
+                                                                                                                                                                                                                                                                                                                                                                                                                                                              <main className="flex-1">{children}</main>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                          <Footer />
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    </div>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            </ThemeProvider>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  </body>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      </html>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        );
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        }
