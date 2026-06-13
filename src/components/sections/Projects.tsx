@@ -13,9 +13,8 @@ import SectionTitle from "@/components/ui/SectionTitle";
 import { Card, CardContent } from "@/components/ui/Card";
 import Badge from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
-import { fadeInUp, staggerContainer, scaleIn } from "@/lib/utils";
+import { fadeInUp, staggerContainer } from "@/lib/utils";
 import { projects } from "@/data/projects";
-import Image from "next/image";
 
 const categories = [
   { label: "All", value: "all" },
@@ -27,7 +26,6 @@ const categories = [
 
 export default function Projects() {
   const [activeCategory, setActiveCategory] = useState("all");
-  const [hoveredProject, setHoveredProject] = useState<string | null>(null);
 
   const filteredProjects =
     activeCategory === "all"
@@ -55,12 +53,7 @@ export default function Projects() {
         <div className="mb-16">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
             {featuredProjects.map((project, index) => (
-              <motion.div
-                key={project.id}
-                {...fadeInUp(index * 0.2)}
-                onMouseEnter={() => setHoveredProject(project.id)}
-                onMouseLeave={() => setHoveredProject(null)}
-              >
+              <motion.div key={project.id} {...fadeInUp(index * 0.2)}>
                 <Card
                   variant="glass"
                   padding="none"

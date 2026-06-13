@@ -88,4 +88,3 @@ export interface Project {
                                                                                                                       hidden: Record<string, unknown>;
                                                                                                                         visible: Record<string, unknown>;
                                                                                                                         }
-}

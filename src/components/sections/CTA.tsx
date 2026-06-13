@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { ArrowRight, Sparkles, Zap, Star } from "lucide-react";
 import { Button } from "@/components/ui/Button";
-import { fadeInUp, staggerContainer, scaleIn, scrollToSection } from "@/lib/utils";
+import { fadeInUp, staggerContainer, scrollToSection } from "@/lib/utils";
 
 export default function CTA() {
   return (

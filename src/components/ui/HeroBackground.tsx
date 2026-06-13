@@ -40,20 +40,20 @@ function generateParticles(count: number): Particle[] {
   for (let i = 0; i < count; i++) {
     const theta = 2 * Math.PI * i * GOLDEN_RATIO;
     const radius = Math.sqrt(i / count) * 42;
-    const angleOffset = (Math.random() - 0.5) * 0.3;
+    const angleOffset = Math.sin(i * 0.37) * 0.18;
 
     particles.push({
       id: i,
       type: types[i % types.length]!,
       x: 50 + radius * Math.cos(theta + angleOffset),
       y: 50 + radius * Math.sin(theta + angleOffset),
-      size: 5 + Math.random() * 14,
-      rotation: Math.random() * 360,
-      opacity: 0.025 + Math.random() * 0.055,
-      duration: 18 + Math.random() * 28,
-      delay: Math.random() * 12,
-      floatDistanceX: 6 + Math.random() * 18,
-      floatDistanceY: 6 + Math.random() * 18,
+      size: 5 + ((i * 7) % 14),
+      rotation: (i * 13) % 360,
+      opacity: 0.025 + (((i * 3) % 9) * 0.005),
+      duration: 18 + ((i * 5) % 20),
+      delay: (i * 2) % 12,
+      floatDistanceX: 6 + ((i * 5) % 12),
+      floatDistanceY: 6 + ((i * 7) % 12),
     });
   }
 

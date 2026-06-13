@@ -46,7 +46,16 @@ export default function Testimonials() {
     );
   };
 
-  const currentTestimonial = testimonials[currentIndex];
+  const currentTestimonial = testimonials[currentIndex] ?? testimonials[0];
+  const safeTestimonial = currentTestimonial ?? testimonials[0] ?? {
+    id: "fallback",
+    name: "Client",
+    role: "Partner",
+    company: "Devora Labs",
+    avatar: "",
+    content: "Trusted by teams who value quality and speed.",
+    rating: 5,
+  };
 
   return (
     <section className="relative py-24 lg:py-32 overflow-hidden">
@@ -101,7 +110,7 @@ export default function Testimonials() {
                       {/* Testimonial Content */}
                       <blockquote className="mb-8">
                         <p className="text-lg sm:text-xl lg:text-2xl text-gray-300 leading-relaxed font-medium">
-                          &ldquo;{currentTestimonial.content}&rdquo;
+                          &ldquo;{safeTestimonial.content}&rdquo;
                         </p>
                       </blockquote>
 
@@ -109,19 +118,19 @@ export default function Testimonials() {
                       <div className="flex items-center gap-4">
                         {/* Avatar */}
                         <div className="h-14 w-14 rounded-full bg-gradient-to-br from-purple-500 to-blue-500 flex items-center justify-center text-white text-xl font-bold ring-2 ring-purple-500/20">
-                          {currentTestimonial.name
+                          {safeTestimonial.name
                             .split(" ")
                             .map((n) => n[0])
                             .join("")}
                         </div>
                         <div>
                           <div className="font-space-grotesk font-semibold text-white">
-                            {currentTestimonial.name}
+                            {safeTestimonial.name}
                           </div>
                           <div className="text-sm text-gray-400">
-                            {currentTestimonial.role} at{" "}
+                            {safeTestimonial.role} at{" "}
                             <span className="text-purple-400">
-                              {currentTestimonial.company}
+                              {safeTestimonial.company}
                             </span>
                           </div>
                         </div>

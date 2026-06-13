@@ -13,13 +13,12 @@ import {
   Clock,
   MessageSquare,
   User,
-  Briefcase,
   DollarSign,
 } from "lucide-react";
 import SectionTitle from "@/components/ui/SectionTitle";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
-import { fadeInUp, fadeInLeft, fadeInRight } from "@/lib/utils";
+import { fadeInLeft, fadeInRight } from "@/lib/utils";
 import { BUDGET_OPTIONS } from "@/lib/constants";
 
 const contactSchema = z.object({
